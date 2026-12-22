@@ -20,6 +20,12 @@ buildLovelaceNpmPackage (finalAttrs: {
   entrypoint = "layout-card.js";
   bundlePath = "layout-card.js";
 
+  # ignore legacy integer tags (for example "16") predating semver v2.x releases
+  passthru.nixUpdateArgs = [
+    "--version-regex"
+    "v([0-9]+\\.[0-9]+\\.[0-9]+)"
+  ];
+
   meta = {
     description = "Get more control over the placement of Lovelace cards";
     homepage = "https://github.com/thomasloven/lovelace-layout-card";
