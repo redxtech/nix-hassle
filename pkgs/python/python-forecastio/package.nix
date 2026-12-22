@@ -9,7 +9,7 @@
 
 buildPythonPackage {
   pname = "python-forecastio";
-  version = "1.4.0";
+  version = "1.3.4-unstable-2018-03-17";
   pyproject = true;
 
   src = fetchFromGitHub {

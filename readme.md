@@ -65,7 +65,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | attribute | version | description |
 | --- | --- | --- |
 | `pythonPackages.pyalarmdotcomajax` | `0.5.13` | python client for alarm.com |
-| `pythonPackages.python-forecastio` | `1.4.0` | python client for the forecast.io weather API |
+| `pythonPackages.python-forecastio` | `1.3.4-unstable-2018-03-17` | python client for the forecast.io weather API |
 
 ### `themes`
 
