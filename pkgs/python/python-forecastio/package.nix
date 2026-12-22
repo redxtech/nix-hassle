@@ -38,6 +38,7 @@ buildPythonPackage {
   meta = {
     description = "Thin Python wrapper for the Dark Sky (formerly Forecast.io) weather API";
     homepage = "https://github.com/ZeevG/python-forecast.io";
+    changelog = "https://github.com/ZeevG/python-forecast.io/commits/master";
     license = lib.licenses.bsd2;
     maintainers = [ lib.maintainers.redxtech ];
   };

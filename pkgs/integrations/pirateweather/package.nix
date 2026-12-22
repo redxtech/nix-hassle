@@ -2,26 +2,19 @@
   lib,
   buildHomeAssistantComponent,
   fetchFromGitHub,
-  colorlog,
-  python-forecastio,
 }:
 
 buildHomeAssistantComponent (finalAttrs: {
   owner = "Pirate-Weather";
   domain = "pirateweather";
-  version = "1.9.5";
+  version = "1.11.0";
 
   src = fetchFromGitHub {
     owner = "Pirate-Weather";
     repo = "pirate-weather-ha";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Uxt9IpqgpqTwfQX3qREzUCaxTkVxfuR3OC+9QI662Z4=";
+    hash = "sha256-wFBsHiG7vPrnR1qhhl0mxWProshsKrulfNk2dh7WptE=";
   };
-
-  dependencies = [
-    colorlog
-    python-forecastio
-  ];
 
   passthru = {
     minHomeAssistantVersion = "2026.10.0";

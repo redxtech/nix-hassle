@@ -36,17 +36,28 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | attribute | version | description |
 | --- | --- | --- |
 | `integrations.bermuda` | `0.8.7` | BLE triangulation and trilateration integration |
+| `integrations.browser_mod` | `3.5.0` | turns browsers into controllable entities and media players |
+| `integrations.dwains_dashboard` | `3.10.1` | auto-generating UI dashboard for desktop, tablet, and mobile (unfree: `cc-by-nc-nd-40`) |
 | `integrations.iphonedetect` | `2.5.0` | local LAN presence detection for iOS devices |
-| `integrations.pirateweather` | `1.9.5` | weather forecast integration for the pirate weather API |
+| `integrations.pirateweather` | `1.11.0` | weather forecast integration for the pirate weather API |
+| `integrations.spotcast` | `4.0.1` | starts spotify playback on idle chromecast and spotify connect devices |
+| `integrations.tuya_local` | `2026.12.0` | local LAN support for tuya devices |
+| `integrations.var` | `0.15.6` | declares and sets generic variable entities dynamically |
 
 ### `lovelace`
 
 | attribute | version | description |
 | --- | --- | --- |
+| `lovelace.bubble-card` | `3.4.3` | minimalist card collection with pop-ups |
+| `lovelace.config-template-card` | `2.4.0` | templatable lovelace card configurations |
+| `lovelace.custom-brand-icons` | `2026.12.2` | custom brand icon pack |
 | `lovelace.grid-remote-card` | `1.8.0` | media remote control card |
 | `lovelace.ha-firemote` | `4.1.9` | remote control card for streaming devices |
 | `lovelace.lovelace-card-tools` | `11` | helper library for lovelace plugins |
+| `lovelace.lovelace-horizon-card` | `1.5.3` | visualizes the position of the sun over the horizon |
+| `lovelace.lovelace-layout-card` | `2.4.7` | layout and placement control for lovelace cards |
 | `lovelace.power-flow-card-plus` | `0.6.2` | power distribution card |
+| `lovelace.waze-travel-time` | `0-unstable-2020-05-15` | card for the waze travel time sensor |
 
 ### `pythonPackages`
 
@@ -67,8 +78,8 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | attribute | version | description |
 | --- | --- | --- |
 | `blueprints.automation.bosch-thermostat-sync` | `1.1.0` | syncs external temperature sensors with bosch thermostats |
-| `blueprints.script.confirmable-notification` | `2026.11.1` | sends an actionable confirmation notification |
-| `blueprints.template.inverted-binary-sensor` | `2026.11.1` | creates an inverted binary sensor |
+| `blueprints.script.confirmable-notification` | `2026.12.3` | sends an actionable confirmation notification |
+| `blueprints.template.inverted-binary-sensor` | `2026.12.3` | creates an inverted binary sensor |
 
 ## nixos module options
 

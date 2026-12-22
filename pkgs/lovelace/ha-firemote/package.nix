@@ -35,7 +35,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     description = "Apple TV, Amazon Fire TV, Chromecast, NVIDIA Shield, Roku, and Android TV remote control card for Home Assistant";
     homepage = "https://github.com/PRProd/HA-Firemote";
     changelog = "https://github.com/PRProd/HA-Firemote/releases/tag/${finalAttrs.src.tag}";
-    license = lib.licenses.gpl3Plus;
+    license = lib.licenses.gpl3Only;
     maintainers = [ lib.maintainers.redxtech ];
     platforms = lib.platforms.all;
   };

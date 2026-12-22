@@ -6,7 +6,7 @@
 
 buildBlueprint (finalAttrs: {
   pname = "inverted-binary-sensor";
-  version = "2026.11.1";
+  version = "2026.12.3";
 
   src = fetchurl {
     url = "https://raw.githubusercontent.com/home-assistant/core/${finalAttrs.version}/homeassistant/components/template/blueprints/inverted_binary_sensor.yaml";

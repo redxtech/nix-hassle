@@ -50,6 +50,9 @@ let
     else
       { };
 
+  # reuse nixpkgs meta.unfree so single licenses, lists, and SPDX expressions behave uniformly
+  isFree = drv: !(drv.meta.unfree or false);
+
   mkTargetEntry =
     {
       attrPath,
@@ -188,6 +191,8 @@ in
       };
     };
 
+  inherit isFree;
+
   mkUpdateTargets =
     system: hassle:
     let
@@ -199,7 +204,7 @@ in
             inherit subset name drv;
             attrPath = "legacyPackages.${system}.${attrPrefix}.${name}";
           }
-        ) set;
+        ) (lib.filterAttrs (_: isFree) set);
     in
     targetsFor "pythonPackages" "pythonPackages" hassle.pythonPackages
     ++ targetsFor "lovelace" "lovelace" hassle.lovelace

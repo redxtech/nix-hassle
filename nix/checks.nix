@@ -10,12 +10,14 @@
       ...
     }:
     let
+      hassleLib = import ./lib.nix { inherit lib; };
+
       isCompatible =
         drv:
         let
           minVer = drv.minHomeAssistantVersion or null;
         in
-        minVer == null || lib.versionAtLeast hassle.home-assistant.version minVer;
+        (minVer == null || lib.versionAtLeast hassle.home-assistant.version minVer) && hassleLib.isFree drv;
 
       compatiblePython = lib.filterAttrs (_: isCompatible) hassle.pythonPackages;
       compatibleIntegrations = lib.filterAttrs (_: isCompatible) hassle.integrations;
