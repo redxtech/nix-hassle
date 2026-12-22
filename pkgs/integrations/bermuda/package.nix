@@ -7,13 +7,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "agittins";
   domain = "bermuda";
-  version = "0.9.0-pre1";
+  version = "0.8.7";
 
   src = fetchFromGitHub {
     owner = "agittins";
     repo = "bermuda";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-arWcObeQslwLsob06Ziney9aSKn9V6Ax8BemtPO775M=";
+    hash = "sha256-UY4Cd0yt7yAbsYHr+KsLUan3dJSv80hhEPRmoy+8nO4=";
   };
 
   passthru = {

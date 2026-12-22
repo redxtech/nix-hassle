@@ -36,7 +36,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 
 | attribute | version | description |
 | --- | --- | --- |
-| `integrations.bermuda` | `0.9.0-pre1` | BLE triangulation and trilateration integration |
+| `integrations.bermuda` | `0.8.7` | BLE triangulation and trilateration integration |
 | `integrations.browser_mod` | `3.5.0` | turns browsers into controllable entities and media players |
 | `integrations.dwains_dashboard` | `3.10.1` | auto-generating UI dashboard for desktop, tablet, and mobile (unfree: `cc-by-nc-nd-40`) |
 | `integrations.iphonedetect` | `2.5.0` | local LAN presence detection for iOS devices |
@@ -65,7 +65,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | attribute | version | description |
 | --- | --- | --- |
 | `pythonPackages.pyalarmdotcomajax` | `0.5.13` | python client for alarm.com |
-| `pythonPackages.python-forecastio` | `1.3.4-unstable-2018-03-17` | python client for the forecast.io weather API |
+| `pythonPackages.python-forecastio` | `1.4.0` | python client for the forecast.io weather API |
 
 ### `themes`
 
