@@ -1,0 +1,83 @@
+name: Update Flake
+
+on:
+  schedule:
+    - cron: "0 5 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-flake
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update lockfiles and HA matrix
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # PAT allows pull_request checks to run on the created PR
+          token: ${{ secrets.UPDATER_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Enable Magic Nix Cache
+        uses: DeterminateSystems/magic-nix-cache-action@main
+
+      - name: Update flake lockfiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          nix flake update
+          nix flake update --flake ./dev
+
+      - name: Refresh Home Assistant compatibility matrix
+        env:
+          GITHUB_TOKEN: ${{ secrets.UPDATER_TOKEN || secrets.GITHUB_TOKEN }}
+        run: nix run .#sync-ha-matrix -- --months 6 --output ci/ha-matrix.json
+
+      - name: Verify flake evaluation
+        run: nix flake show --legacy
+
+      - name: Create or update pull request
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.UPDATER_TOKEN || secrets.GITHUB_TOKEN }}
+          HAS_UPDATER_TOKEN: ${{ secrets.UPDATER_TOKEN != '' }}
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No lockfile or matrix updates needed."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          branch="chore/update-flake-lock"
+          title="chore(flake): update lockfiles and home assistant matrix"
+          body="Automated weekly update of \`flake.lock\`, \`dev/flake.lock\`, and \`ci/ha-matrix.json\`."
+
+          git checkout -B "$branch"
+          git add flake.lock dev/flake.lock ci/ha-matrix.json
+          git commit -m "$title"
+          git push --force origin "$branch"
+
+          pr_url=$(gh pr list --head "$branch" --base main --state open --json url --jq '.[0].url // ""')
+          if [ -n "$pr_url" ]; then
+            gh pr edit "$pr_url" --title "$title" --body "$body"
+          else
+            pr_url=$(gh pr create --base main --head "$branch" --title "$title" --body "$body")
+          fi
+
+          # auto-merge requires a PAT because GITHUB_TOKEN cannot trigger required CI checks
+          if [ "$HAS_UPDATER_TOKEN" = "true" ]; then
+            gh pr merge "$pr_url" --auto --squash
+          fi

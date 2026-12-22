@@ -1,0 +1,124 @@
+name: Update Packages
+
+on:
+  schedule:
+    - cron: "0 6 * * 1,4"
+  workflow_dispatch:
+    inputs:
+      subset:
+        description: Optional package subset filter (integrations, lovelace, python, themes, blueprints)
+        required: false
+        type: string
+        default: ""
+      package:
+        description: Optional single package name filter
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-packages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update packages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # PAT allows pull_request checks to run on each created PR
+          token: ${{ secrets.UPDATER_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Enable Magic Nix Cache
+        uses: DeterminateSystems/magic-nix-cache-action@main
+
+      - name: Configure Cachix
+        uses: cachix/cachix-action@v18
+        with:
+          name: nix-hassle
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          signingKey: ${{ secrets.CACHIX_SIGNING_KEY }}
+          skipPush: ${{ secrets.CACHIX_AUTH_TOKEN == '' && secrets.CACHIX_SIGNING_KEY == '' }}
+          # store-scan mode avoids post-build-hook collisions with magic-nix-cache
+          useDaemon: false
+
+      - name: Configure Git identity
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Run package updater
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.UPDATER_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.UPDATER_TOKEN || secrets.GITHUB_TOKEN }}
+          HAS_UPDATER_TOKEN: ${{ secrets.UPDATER_TOKEN != '' }}
+          INPUT_SUBSET: ${{ inputs.subset }}
+          INPUT_PACKAGE: ${{ inputs.package }}
+        run: |
+          set -euo pipefail
+          args=(
+            --create-prs
+            --base-branch main
+            --json-report "$RUNNER_TEMP/update-report.json"
+          )
+          # auto-merge requires a PAT because GITHUB_TOKEN cannot trigger required CI checks
+          if [ "$HAS_UPDATER_TOKEN" = "true" ]; then
+            args+=(--auto-merge)
+          fi
+          if [ -n "$INPUT_SUBSET" ]; then
+            args+=(--subset "$INPUT_SUBSET")
+          fi
+          if [ -n "$INPUT_PACKAGE" ]; then
+            args+=(--package "$INPUT_PACKAGE")
+          fi
+          nix run .#update-packages -- "${args[@]}"
+
+      - name: Write update summary
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/update-report.json"
+          {
+            echo "## Package Update Report"
+            echo ""
+            if [ ! -s "$report" ]; then
+              echo "No update report generated."
+            else
+              rows=$(jq -r '
+                (if type == "array" then . else (.results // .packages // .updates // .entries // []) end)
+                | map(
+                    [
+                      (.package // .name // .attr // "-"),
+                      (.subset // .category // "-"),
+                      (.status // "-"),
+                      (.oldVersion // .old_version // .from // .currentVersion // "-"),
+                      (.newVersion // .new_version // .to // .latestVersion // "-"),
+                      (.prUrl // .pr_url // .pr // .message // .error // "-")
+                    ]
+                    | map(tostring | gsub("\\|"; "\\|") | gsub("\n"; " "))
+                    | "| " + join(" | ") + " |"
+                  )
+                | .[]
+              ' "$report")
+              if [ -z "$rows" ]; then
+                echo "No packages processed."
+              else
+                echo "| Package | Subset | Status | Previous | New | Details |"
+                echo "| --- | --- | --- | --- | --- | --- |"
+                printf '%s\n' "$rows"
+              fi
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

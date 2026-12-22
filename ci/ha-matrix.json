@@ -1,0 +1,40 @@
+{
+  "generatedAt": "2026-12-22",
+  "entries": [
+    {
+      "label": "nixos-26.11",
+      "haVersion": "2026.11.3",
+      "nixpkgsRev": "1fbe61b5b2777efca71359c92e61e1a638760997"
+    },
+    {
+      "label": "ha-2026.9",
+      "haVersion": "2026.9.4",
+      "nixpkgsRev": "55ba7f49ef2962b42cbd126522b7df5f95037679"
+    },
+    {
+      "label": "ha-2026.8",
+      "haVersion": "2026.8.3",
+      "nixpkgsRev": "c27cdad491a991b11ed731760aa2ef8db0cb0410"
+    },
+    {
+      "label": "ha-2026.7",
+      "haVersion": "2026.7.4",
+      "nixpkgsRev": "a5cbcfe954791221bfffe2307f7d1a1bf61a871e"
+    },
+    {
+      "label": "ha-2026.6",
+      "haVersion": "2026.6.4",
+      "nixpkgsRev": "3d46470bb3030020f7e1361f33514854f5bfa86d"
+    },
+    {
+      "label": "ha-2026.5",
+      "haVersion": "2026.5.4",
+      "nixpkgsRev": "d849bb215dcdf71bce3e686839ccdb4219e84b2f"
+    },
+    {
+      "label": "ha-2026.4",
+      "haVersion": "2026.4.4",
+      "nixpkgsRev": "6368eda62c9775c38ef7f714b2555a741c20c72d"
+    }
+  ]
+}

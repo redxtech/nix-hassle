@@ -1,0 +1,154 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check-primary:
+    name: Check (${{ matrix.system }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: x86_64-linux
+            runner: ubuntu-latest
+          - system: aarch64-linux
+            runner: ubuntu-24.04-arm
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Enable Magic Nix Cache
+        uses: DeterminateSystems/magic-nix-cache-action@main
+
+      - name: Configure Cachix
+        uses: cachix/cachix-action@v18
+        with:
+          name: nix-hassle
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          signingKey: ${{ secrets.CACHIX_SIGNING_KEY }}
+          skipPush: ${{ github.ref != 'refs/heads/main' || (secrets.CACHIX_AUTH_TOKEN == '' && secrets.CACHIX_SIGNING_KEY == '') }}
+          # store-scan mode avoids post-build-hook collisions with magic-nix-cache
+          useDaemon: false
+
+      - name: Check formatting
+        if: matrix.system == 'x86_64-linux'
+        run: nix fmt -- --fail-on-change
+
+      - name: Build checks
+        shell: bash
+        env:
+          MATRIX_SYSTEM: ${{ matrix.system }}
+        run: |
+          set -euo pipefail
+          mapfile -t targets < <(
+            nix eval --json ".#checks.${MATRIX_SYSTEM}" --apply builtins.attrNames \
+              | jq -r --arg sys "$MATRIX_SYSTEM" '.[] | ".#checks.\($sys).\"\(.)\""'
+          )
+          if [ "${#targets[@]}" -eq 0 ]; then
+            echo "No checks defined for ${MATRIX_SYSTEM}"
+            exit 1
+          fi
+          nix build --no-link --print-build-logs "${targets[@]}"
+
+  check-vm:
+    name: NixOS VM smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Enable Magic Nix Cache
+        uses: DeterminateSystems/magic-nix-cache-action@main
+
+      - name: Configure Cachix
+        uses: cachix/cachix-action@v18
+        with:
+          name: nix-hassle
+          # VM test closures and mock packages should not pollute the public cache
+          skipPush: true
+
+      - name: Run NixOS VM smoke test
+        run: nix build --no-link --print-build-logs .#legacyPackages.x86_64-linux._vmTest
+
+  prepare-matrix:
+    name: Prepare HA compatibility matrix
+    runs-on: ubuntu-latest
+    outputs:
+      entries: ${{ steps.read.outputs.entries }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Read matrix entries
+        id: read
+        shell: bash
+        run: |
+          set -euo pipefail
+          entries=$(jq -c '.entries // []' ci/ha-matrix.json)
+          echo "entries=${entries}" >> "$GITHUB_OUTPUT"
+
+  check-ha-compat:
+    name: HA compat (${{ matrix.entry.label }} / ${{ matrix.entry.haVersion }})
+    needs: prepare-matrix
+    # compare raw JSON string because github actions coerces arrays in !=
+    if: needs.prepare-matrix.outputs.entries != '[]' && needs.prepare-matrix.outputs.entries != ''
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        entry: ${{ fromJson(needs.prepare-matrix.outputs.entries) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Enable Magic Nix Cache
+        uses: DeterminateSystems/magic-nix-cache-action@main
+
+      - name: Configure Cachix
+        uses: cachix/cachix-action@v18
+        with:
+          name: nix-hassle
+          # historical matrix builds should not pollute the public cache
+          skipPush: true
+
+      - name: Build Home Assistant compatibility checks
+        shell: bash
+        env:
+          NIXPKGS_REV: ${{ matrix.entry.nixpkgsRev }}
+        run: |
+          set -euo pipefail
+          mapfile -t targets < <(
+            nix eval --json .#checks.x86_64-linux \
+              --override-input nixpkgs "github:NixOS/nixpkgs/${NIXPKGS_REV}" \
+              --apply builtins.attrNames \
+              | jq -r '.[] | select(startswith("python-") or startswith("integrations-") or . == "hassfest" or . == "nixos-module-eval") | ".#checks.x86_64-linux.\"\(.)\""'
+          )
+          if [ "${#targets[@]}" -eq 0 ]; then
+            echo "No Home Assistant compatibility checks matched"
+            exit 0
+          fi
+          nix build --no-link --print-build-logs \
+            --override-input nixpkgs "github:NixOS/nixpkgs/${NIXPKGS_REV}" \
+            "${targets[@]}"
