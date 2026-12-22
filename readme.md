@@ -41,7 +41,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `integrations.dwains_dashboard` | `3.10.1` | auto-generating UI dashboard for desktop, tablet, and mobile (unfree: `cc-by-nc-nd-40`) |
 | `integrations.iphonedetect` | `2.5.0` | local LAN presence detection for iOS devices |
 | `integrations.pirateweather` | `1.11.0` | weather forecast integration for the pirate weather API |
-| `integrations.spotcast` | `4.0.1` | starts spotify playback on idle chromecast and spotify connect devices |
+| `integrations.spotcast` | `6.0.0-a16` | starts spotify playback on idle chromecast and spotify connect devices |
 | `integrations.tuya_local` | `2026.12.0` | local LAN support for tuya devices |
 | `integrations.var` | `0.15.6` | declares and sets generic variable entities dynamically |
 

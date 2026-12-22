@@ -10,13 +10,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "fondberg";
   domain = "spotcast";
-  version = "4.0.1";
+  version = "6.0.0-a16";
 
   src = fetchFromGitHub {
     owner = "fondberg";
     repo = "spotcast";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xjs01S9yFbq3yfe1k+RxZXu3jzaSbXAIY34cl8Wrm7k=";
+    hash = "sha256-4E9wyfh3OnP2zkdeWLabwVdMitqECInz7nH5Te8t5B8=";
   };
 
   dependencies = [
@@ -34,7 +34,7 @@ buildHomeAssistantComponent (finalAttrs: {
   ];
 
   passthru = {
-    minHomeAssistantVersion = "2024.11.0";
+    minHomeAssistantVersion = "2025.4.0";
     requiredComponents = [
       "cast"
       "spotify"
