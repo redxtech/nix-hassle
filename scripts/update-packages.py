@@ -116,8 +116,12 @@ def filter_targets(
     targets: list[UpdateTarget],
     subset: str | None,
     package: str | None,
+    include_python: bool = False,
 ) -> list[UpdateTarget]:
     filtered = targets
+    if not subset and not package and not include_python:
+        # python dependencies stay pinned to integration requirements unless explicitly targeted
+        filtered = [target for target in filtered if target.subset != "pythonPackages"]
     if subset:
         normalized_subset = "pythonPackages" if subset == "python" else subset
         filtered = [
@@ -375,6 +379,9 @@ def run_local_mode(
             "--flake",
             "--system",
             system,
+            "--use-github-releases",
+            "--github-releases-limit",
+            "100",
             *target.nix_update_args,
         ]
         if not no_build:
@@ -609,6 +616,9 @@ def run_pr_mode(
                 "--flake",
                 "--system",
                 system,
+                "--use-github-releases",
+                "--github-releases-limit",
+                "100",
                 *target.nix_update_args,
                 target.attr_path,
             ]
@@ -841,6 +851,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Filter targets to a single package name or attribute path.",
     )
     parser.add_argument(
+        "--include-python",
+        action="store_true",
+        help="Include pythonPackages in unfiltered runs (excluded by default so dependencies stay aligned with integrations).",
+    )
+    parser.add_argument(
         "--no-build",
         action="store_true",
         help="Skip building updated packages.",
@@ -883,7 +898,12 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         targets = evaluate_update_targets(repo_root, system)
-        filtered = filter_targets(targets, subset=args.subset, package=args.package)
+        filtered = filter_targets(
+            targets,
+            subset=args.subset,
+            package=args.package,
+            include_python=args.include_python,
+        )
 
         if args.create_prs:
             results = run_pr_mode(

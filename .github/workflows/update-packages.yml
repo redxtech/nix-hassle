@@ -62,7 +62,8 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.UPDATER_TOKEN || secrets.GITHUB_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.UPDATER_TOKEN || secrets.GITHUB_TOKEN }}
+          # use GITHUB_TOKEN for public upstream release queries because fine-grained UPDATER_TOKEN is scoped to this repo
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HAS_UPDATER_TOKEN: ${{ secrets.UPDATER_TOKEN != '' }}
           INPUT_SUBSET: ${{ inputs.subset }}
           INPUT_PACKAGE: ${{ inputs.package }}

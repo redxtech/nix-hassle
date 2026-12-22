@@ -49,9 +49,18 @@ def build_headers(for_github: bool = False) -> dict[str, str]:
 
 
 def fetch_text(url: str, for_github: bool = False, timeout: int = 30) -> str:
-    req = Request(url, headers=build_headers(for_github=for_github))
-    with urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8")
+    headers = build_headers(for_github=for_github)
+    req = Request(url, headers=headers)
+    try:
+        with urlopen(req, timeout=timeout) as resp:
+            return resp.read().decode("utf-8")
+    except HTTPError as exc:
+        # retry unauthenticated when a repo-scoped fine-grained PAT is rejected on a public repo
+        if for_github and exc.code == 403 and "Authorization" in headers:
+            fallback_headers = {k: v for k, v in headers.items() if k != "Authorization"}
+            with urlopen(Request(url, headers=fallback_headers), timeout=timeout) as resp:
+                return resp.read().decode("utf-8")
+        raise
 
 
 def fetch_json(url: str, for_github: bool = False, timeout: int = 30) -> Any:

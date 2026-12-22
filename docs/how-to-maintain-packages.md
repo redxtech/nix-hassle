@@ -41,7 +41,7 @@ how-to guide for adding packages, running updates locally, and configuring githu
 
 ## update packages locally
 
-1. run `update-packages` to update all subsets in dependency order and verify builds.
+1. run `update-packages` to update integrations, lovelace cards, themes, and blueprints in dependency order and verify builds. `pythonPackages` are skipped by default so dependencies stay aligned with integrations (pass `--subset python` or `--include-python` to update them explicitly).
 
    ```bash
    nix run .#update-packages

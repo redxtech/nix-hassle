@@ -40,7 +40,8 @@ jobs:
 
       - name: Refresh Home Assistant compatibility matrix
         env:
-          GITHUB_TOKEN: ${{ secrets.UPDATER_TOKEN || secrets.GITHUB_TOKEN }}
+          # use GITHUB_TOKEN for public cross-repo reads because fine-grained UPDATER_TOKEN is scoped to this repo
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: nix run .#sync-ha-matrix -- --months 6 --output ci/ha-matrix.json
 
       - name: Verify flake evaluation
