@@ -56,7 +56,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `lovelace.ha-firemote` | `4.1.9` | remote control card for streaming devices |
 | `lovelace.lovelace-card-tools` | `11` | helper library for lovelace plugins |
 | `lovelace.lovelace-horizon-card` | `1.5.3` | visualizes the position of the sun over the horizon |
-| `lovelace.lovelace-layout-card` | `2.4.7` | layout and placement control for lovelace cards |
+| `lovelace.lovelace-layout-card` | `16` | layout and placement control for lovelace cards |
 | `lovelace.power-flow-card-plus` | `0.6.2` | power distribution card |
 | `lovelace.waze-travel-time` | `0-unstable-2020-05-15` | card for the waze travel time sensor |
 
