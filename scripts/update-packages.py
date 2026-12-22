@@ -299,6 +299,43 @@ def format_nix_files(files: list[Path], repo_root: Path) -> None:
     run_cmd(["nixfmt", *nix_files], cwd=repo_root)
 
 
+def resolve_sync_readme_script(repo_root: Path) -> Path | None:
+    sibling = Path(__file__).resolve().parent / "sync-readme.py"
+    if sibling.is_file():
+        return sibling
+    repo_copy = repo_root / "scripts" / "sync-readme.py"
+    if repo_copy.is_file():
+        return repo_copy
+    return None
+
+
+def sync_readme_file(repo_root: Path, system: str) -> bool:
+    readme_path = repo_root / "readme.md"
+    if not readme_path.is_file():
+        return False
+    sync_script = resolve_sync_readme_script(repo_root)
+    if sync_script is None:
+        print("warning: sync-readme.py not found; skipping readme.md sync", file=sys.stderr)
+        return False
+
+    before = readme_path.read_bytes()
+    proc = run_cmd(
+        [
+            sys.executable,
+            str(sync_script),
+            "--repo-root",
+            str(repo_root),
+            "--system",
+            system,
+        ],
+        cwd=repo_root,
+    )
+    if proc.returncode != 0:
+        err = tail_lines(proc.stderr or proc.stdout, limit=20)
+        raise RuntimeError(f"sync-readme failed:\n{err}")
+    return readme_path.read_bytes() != before
+
+
 def tail_lines(text: str, limit: int = 60) -> str:
     lines = text.strip().splitlines()
     if len(lines) <= limit:
@@ -416,6 +453,11 @@ def run_local_mode(
                 min_ha_updated=min_ha_updated,
             )
         )
+    if not dry_run and any(item.status == "updated" for item in results):
+        try:
+            sync_readme_file(repo_root, system)
+        except Exception as exc:
+            print(f"warning: failed to update readme.md: {exc}", file=sys.stderr)
     return results
 
 
@@ -424,6 +466,7 @@ def build_pr_body(
     new_version: str,
     build_passed: bool | None,
     min_ha_updated: bool,
+    readme_updated: bool,
     build_output: str,
 ) -> str:
     lines = [
@@ -434,6 +477,8 @@ def build_pr_body(
     ]
     if min_ha_updated:
         lines.append("- Updated `passthru.minHomeAssistantVersion` from upstream `hacs.json`")
+    if readme_updated:
+        lines.append("- Updated `readme.md` package tables")
 
     if build_passed is True:
         lines.extend(
@@ -657,7 +702,20 @@ def run_pr_mode(
                     build_passed = build_proc.returncode == 0
                     build_output = f"{build_proc.stdout}\n{build_proc.stderr}".strip()
 
+                readme_updated = False
+                try:
+                    readme_updated = sync_readme_file(repo_root, system)
+                except Exception as exc:
+                    if build_passed is False:
+                        print(
+                            f"warning: {target.attr_path}: skipping readme.md sync for failing build: {exc}",
+                            file=sys.stderr,
+                        )
+                    else:
+                        raise
                 rel_files = [str(path.relative_to(repo_root)) for path in changed_files]
+                if readme_updated:
+                    rel_files.append("readme.md")
                 commit_msg = f"chore({target.subset}): update {target.name} {target.version} -> {resolved_version}"
                 run_cmd(["git", "add", "--", *rel_files], cwd=repo_root, check=True)
                 run_cmd(["git", "commit", "-m", commit_msg], cwd=repo_root, check=True)
@@ -668,6 +726,7 @@ def run_pr_mode(
                     new_version=resolved_version,
                     build_passed=build_passed,
                     min_ha_updated=min_ha_updated,
+                    readme_updated=readme_updated,
                     build_output=build_output,
                 )
                 pr_url, is_draft = upsert_pull_request(

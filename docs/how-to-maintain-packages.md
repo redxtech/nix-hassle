@@ -33,7 +33,11 @@ how-to guide for adding packages, running updates locally, and configuring githu
 1. create `pkgs/<subset>/<name>/package.nix` (or `pkgs/blueprints/<domain>/<name>/package.nix`).
 2. for a python dependency, write a `buildPythonPackage` expression under `pkgs/python/<pname>/package.nix`.
 3. for an integration, write a `buildHomeAssistantComponent` expression under `pkgs/integrations/<domain>/package.nix` and request custom python packages directly as function arguments.
-4. format the repository with `nix fmt`.
+4. synchronize `readme.md` and format the repository.
+
+   ```bash
+   nix run .#sync-readme && nix fmt
+   ```
 
 ## update packages locally
 
@@ -53,6 +57,13 @@ how-to guide for adding packages, running updates locally, and configuring githu
 
    ```bash
    nix run .#sync-ha-matrix -- --months 6 --output ci/ha-matrix.json
+   ```
+
+4. to regenerate or verify the `readme.md` package tables manually (already run automatically by `scaffold` and `update-packages`), run `sync-readme`.
+
+   ```bash
+   nix run .#sync-readme
+   nix run .#sync-readme -- --check
    ```
 
 ## enable automated PR merging and cachix uploads on github

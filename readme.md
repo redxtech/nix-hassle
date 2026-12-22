@@ -25,6 +25,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `apps.<system>.scaffold` | flake app | generates `package.nix` definitions from github repositories or PyPI |
 | `apps.<system>.update-packages` | flake app | updates packages in dependency order with `nix-update` |
 | `apps.<system>.sync-ha-matrix` | flake app | writes `ci/ha-matrix.json` from nixhub and stable `nixpkgs` branches |
+| `apps.<system>.sync-readme` | flake app | synchronizes the `packaged subsets` tables in `readme.md` from flake outputs |
 | `checks.<system>.*` | derivations | package builds, offline `hassfest` validation, and nixos module assertions |
 | `formatter.<system>` | derivation | `treefmt` wrapper from the `dev` partition (`nixfmt`, `deadnix`, `statix`) |
 | `devShells.<system>.default` | derivation | development shell from the `dev` partition |

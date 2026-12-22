@@ -62,6 +62,16 @@
           ];
           description = "Synchronize the Home Assistant compatibility CI matrix";
         };
+
+        sync-readme = mkScriptApp {
+          name = "sync-readme";
+          script = "sync-readme.py";
+          runtimeInputs = [
+            pkgs.python3
+            pkgs.nix
+          ];
+          description = "Synchronize readme.md package tables from flake outputs";
+        };
       };
     };
 }

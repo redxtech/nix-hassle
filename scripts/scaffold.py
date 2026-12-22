@@ -927,7 +927,47 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Print generated Nix files without writing to disk.",
     )
+    parser.add_argument(
+        "--no-readme",
+        action="store_true",
+        help="Skip updating readme.md after scaffolding.",
+    )
     return parser
+
+
+def sync_readme(repo_root: Path, system: str) -> None:
+    readme_path = repo_root / "readme.md"
+    if not readme_path.is_file():
+        return
+    sibling = Path(__file__).resolve().parent / "sync-readme.py"
+    sync_script = sibling if sibling.is_file() else repo_root / "scripts" / "sync-readme.py"
+    if not sync_script.is_file():
+        print("warning: sync-readme.py not found; skipping readme.md sync", file=sys.stderr)
+        return
+
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(sync_script),
+            "--repo-root",
+            str(repo_root),
+            "--system",
+            system,
+        ],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout).strip()
+        print(
+            f"warning: could not update readme.md automatically (run `nix run .#sync-readme` after fixing):\n{detail}",
+            file=sys.stderr,
+        )
+        return
+    if proc.stdout.strip():
+        print(proc.stdout.strip())
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -961,6 +1001,8 @@ def main(argv: list[str] | None = None) -> int:
                 files = [scaffold_lovelace(repo_ref, tree_paths, hacs_data, repo_root, system)]
 
         write_scaffold_files(files, force=args.force, dry_run=args.dry_run)
+        if not args.dry_run and not args.no_readme:
+            sync_readme(repo_root, system)
     except (HTTPError, URLError) as exc:
         hint = ""
         if isinstance(exc, HTTPError) and exc.code in {403, 429} and not (
