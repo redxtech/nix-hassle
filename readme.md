@@ -50,7 +50,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `integrations.mail_and_packages` | `0.6.12` | daily package counts and USPS informed delivery images |
 | `integrations.meross_lan` | `6.0.4` | local HTTP, MQTT, and BLE integration for meross devices |
 | `integrations.multiscrape` | `9.2.1` | multi-sensor HTML, XML, and JSON HTTP scraper with form-submit support |
-| `integrations.pirateweather` | `1.11.0` | weather forecast integration for the pirate weather API |
+| `integrations.pirateweather` | `1.12.0` | weather forecast integration for the pirate weather API |
 | `integrations.proxmoxve_custom` | `6.2.0` | custom integration for monitoring and controlling proxmox VE |
 | `integrations.pyscript` | `3.0.1` | python scripting engine for automations and services |
 | `integrations.remote_homeassistant` | `4.7.1` | links multiple home assistant instances together |
