@@ -51,7 +51,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `integrations.meross_lan` | `6.0.4` | local HTTP, MQTT, and BLE integration for meross devices |
 | `integrations.multiscrape` | `9.2.1` | multi-sensor HTML, XML, and JSON HTTP scraper with form-submit support |
 | `integrations.pirateweather` | `1.11.0` | weather forecast integration for the pirate weather API |
-| `integrations.proxmoxve_custom` | `6.2.0` | custom integration for monitoring and controlling proxmox VE |
+| `integrations.proxmoxve_custom` | `7.0.0` | custom integration for monitoring and controlling proxmox VE |
 | `integrations.pyscript` | `3.0.1` | python scripting engine for automations and services |
 | `integrations.remote_homeassistant` | `4.7.1` | links multiple home assistant instances together |
 | `integrations.solcast_solar` | `4.7.0` | rooftop PV solar forecasting integration for solcast |
