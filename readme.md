@@ -79,7 +79,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `lovelace.grid-remote-card` | `1.8.0` | media remote control card |
 | `lovelace.ha-firemote` | `4.1.9` | remote control card for streaming devices |
 | `lovelace.ha-floorplan` | `1.1.5` | interactive SVG floorplan card |
-| `lovelace.helios` | `2026.9.6` | 2.5D energy visualization card |
+| `lovelace.helios` | `2026.12.0` | 2.5D energy visualization card |
 | `lovelace.hue-like-light-card` | `1.12.1` | philips hue style light control card |
 | `lovelace.lovelace-card-tools` | `11` | helper library for lovelace plugins |
 | `lovelace.lovelace-horizon-card` | `1.5.3` | visualizes the position of the sun over the horizon |

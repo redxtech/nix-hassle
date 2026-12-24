@@ -6,11 +6,11 @@
 
 buildLovelaceAsset (finalAttrs: {
   pname = "helios";
-  version = "2026.9.6";
+  version = "2026.12.0";
 
   src = fetchurl {
     url = "https://github.com/ReikanYsora/Helios/releases/download/${finalAttrs.version}/helios.js";
-    hash = "sha256-Lto6mOlzYnWyFGVqas+65198jt9o3xNZ1k5bH6C5TEw=";
+    hash = "sha256-V63pQZIX+jJLZpzkhw1wZA/wNsC3ZbE1mJ4JKEoOtMA=";
   };
 
   passthru = {
