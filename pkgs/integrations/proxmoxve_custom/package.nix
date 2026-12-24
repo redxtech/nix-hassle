@@ -8,13 +8,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "dougiteixeira";
   domain = "proxmoxve_custom";
-  version = "6.2.0";
+  version = "7.0.0";
 
   src = fetchFromGitHub {
     owner = "dougiteixeira";
     repo = "proxmoxve";
     tag = finalAttrs.version;
-    hash = "sha256-X5EkEzbNbaB2E1oyVQf/0E9WW0WCQj09bkjTup/ymY0=";
+    hash = "sha256-lKMr79oZ9oUUB5558BK3Mvd7aZYxlJJn6vVy7xRD1vE=";
   };
 
   dependencies = [
@@ -22,7 +22,7 @@ buildHomeAssistantComponent (finalAttrs: {
   ];
 
   passthru = {
-    minHomeAssistantVersion = "2026.8.0";
+    minHomeAssistantVersion = "2026.12.1";
   };
 
   meta = {
