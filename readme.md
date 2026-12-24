@@ -57,7 +57,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `integrations.solcast_solar` | `4.7.0` | rooftop PV solar forecasting integration for solcast |
 | `integrations.sonoff` | `3.13.3` | LAN and cloud control for sonoff devices running ewelink firmware |
 | `integrations.spotcast` | `4.0.1` | starts spotify playback on idle chromecast and spotify connect devices |
-| `integrations.tapo_control` | `7.4.0` | camera control integration for TP-Link tapo cameras |
+| `integrations.tapo_control` | `7.4.1` | camera control integration for TP-Link tapo cameras |
 | `integrations.thermal_comfort` | `3.2.0` | dew point, heat index, absolute humidity, and thermal perception sensors |
 | `integrations.tplink_router` | `2.53.0` | router administration, sensors, switches, and device tracking for TP-Link and mercusys |
 | `integrations.tuya_local` | `2026.12.0` | local LAN support for tuya devices |

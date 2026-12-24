@@ -9,13 +9,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "JurajNyiri";
   domain = "tapo_control";
-  version = "7.4.0";
+  version = "7.4.1";
 
   src = fetchFromGitHub {
     owner = "JurajNyiri";
     repo = "HomeAssistant-Tapo-Control";
     tag = finalAttrs.version;
-    hash = "sha256-+cw6oQhRXgA1tmhnhwvkoVDElzGpLEVQycXRpCGwLz8=";
+    hash = "sha256-VwD8J86cX9HzEVSkkWMA0ILHyvmOAP81F2D9ykYa0bA=";
   };
 
   dependencies = [
