@@ -6,11 +6,11 @@
 
 buildLovelaceAsset (finalAttrs: {
   pname = "lovelace-wallpanel";
-  version = "4.70.1";
+  version = "4.71.0";
 
   src = fetchurl {
     url = "https://github.com/j-a-n/lovelace-wallpanel/releases/download/v${finalAttrs.version}/wallpanel.js";
-    hash = "sha256-1H+05J6LARf+z2QFUYt/LTFlrIfmDOmcQ6V0TD70GIs=";
+    hash = "sha256-62E+Z6xaCpGZd5sBDBXPaSu+wvp25TsDISQYy+F1s1Q=";
   };
 
   entrypoint = "wallpanel.js";
