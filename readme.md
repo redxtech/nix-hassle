@@ -86,7 +86,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `lovelace.lovelace-layout-card` | `2.4.7` | layout and placement control for lovelace cards |
 | `lovelace.lovelace-slider-entity-row` | `17.5.0` | inline slider controls for entity rows |
 | `lovelace.lovelace-state-switch` | `1.9.6` | conditional card switcher by entity, user, or viewport |
-| `lovelace.lovelace-wallpanel` | `4.70.1` | wall panel mode and photo screensaver overlay |
+| `lovelace.lovelace-wallpanel` | `4.71.0` | wall panel mode and photo screensaver overlay |
 | `lovelace.power-flow-card-plus` | `0.6.2` | power distribution card |
 | `lovelace.rgb-light-card` | `1.14.0` | preset color buttons card for RGB lights |
 | `lovelace.simple-thermostat` | `2.5.0` | compact thermostat control card |
