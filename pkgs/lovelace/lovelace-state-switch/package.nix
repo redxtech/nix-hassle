@@ -6,13 +6,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "lovelace-state-switch";
-  version = "1.9.6";
+  version = "8";
 
   src = fetchFromGitHub {
     owner = "thomasloven";
     repo = "lovelace-state-switch";
     tag = finalAttrs.version;
-    hash = "sha256-wxroVhO8yMVFBghDt8d5fSYg1KF/Vy9vUz/YwW3eU3s=";
+    hash = "sha256-zhGWHrYFCUkhhhh/ISb4Itn/mNQj/6wVTcxXwkxnlP8=";
   };
 
   dontConfigure = true;
