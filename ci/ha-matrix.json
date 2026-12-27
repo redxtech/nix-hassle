@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22",
+  "generatedAt": "2026-12-27",
   "entries": [
     {
       "label": "ha-2026.9",
@@ -34,7 +34,7 @@
     {
       "label": "nixos-26.11",
       "haVersion": "2026.11.3",
-      "nixpkgsRev": "1fbe61b5b2777efca71359c92e61e1a638760997"
+      "nixpkgsRev": "a70507a5bf7d2cf17e49402ec3da4471a4d2867d"
     }
   ]
 }
