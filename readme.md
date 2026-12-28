@@ -74,7 +74,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `lovelace.calendar-card-pro` | `7.1.0` | customizable calendar card |
 | `lovelace.config-template-card` | `2.4.0` | templatable lovelace card configurations |
 | `lovelace.custom-brand-icons` | `2026.12.2` | custom brand icon pack |
-| `lovelace.custom-card-features` | `4.11.3` | custom controls and features for tile cards |
+| `lovelace.custom-card-features` | `4.11.4` | custom controls and features for tile cards |
 | `lovelace.energy-flow-card-plus` | `0.5.2` | energy distribution card with individual device flows |
 | `lovelace.grid-remote-card` | `1.8.0` | media remote control card |
 | `lovelace.ha-firemote` | `4.1.9` | remote control card for streaming devices |
