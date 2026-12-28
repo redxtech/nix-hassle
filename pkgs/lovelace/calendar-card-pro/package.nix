@@ -6,16 +6,16 @@
 
 buildLovelaceNpmPackage (finalAttrs: {
   pname = "calendar-card-pro";
-  version = "7.1.0";
+  version = "7.2.0";
 
   src = fetchFromGitHub {
     owner = "alexpfau";
     repo = "calendar-card-pro";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rfxLFbTb1+WQq7ojz2OSUJcuYRSJVGp5Y/wcWGBzmuc=";
+    hash = "sha256-HLNrIfByQLfI++KbxEoCYo+dlkPKXxZN/mjwQQXcLLk=";
   };
 
-  npmDepsHash = "sha256-fmdwrtSAKUPnRYbL2/UWJWC86U9zsdnqFDMfLqNTaqE=";
+  npmDepsHash = "sha256-/9ncAeB64su+YBcH8yr9pWk61QTOlyLze137//oXkd4=";
 
   # keep generic runtime chunks (editor.js, todos.js) scoped to avoid buildEnv collisions
   entrypoint = "calendar-card-pro/calendar-card-pro.js";
