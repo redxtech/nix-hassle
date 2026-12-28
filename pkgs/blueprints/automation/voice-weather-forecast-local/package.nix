@@ -6,13 +6,13 @@
 
 buildBlueprint (finalAttrs: {
   pname = "voice-weather-forecast-local";
-  version = "20261116";
+  version = "20261224";
 
   src = fetchFromGitHub {
     owner = "TheFes";
     repo = "ha-blueprints";
     tag = finalAttrs.version;
-    hash = "sha256-LK1eichBrmYvPNdrRc05jof60PLKOXQlyIYVJdkT2eQ=";
+    hash = "sha256-Z5A5NT54fgKvZ8CU9f3USYLrmamaHDknr+jDSg03z5o=";
   };
 
   blueprintPath = "weather/1_voice_weather_forecast_local.yaml";
