@@ -7,13 +7,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "thomasloven";
   domain = "browser_mod";
-  version = "3.5.0";
+  version = "3.6.0";
 
   src = fetchFromGitHub {
     owner = "thomasloven";
     repo = "hass-browser_mod";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bh9gtmGUCj4cAY6EH5FU/qELPPOD9uKx62dx0ETC8F4=";
+    hash = "sha256-2v16LV6fbnYzdhER94rO8FYmqrPVYXSQk5gSt3EUJho=";
   };
 
   passthru = {
