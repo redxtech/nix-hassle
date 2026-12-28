@@ -71,7 +71,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | --- | --- | --- |
 | `lovelace.bar-card` | `3.2.0` | customizable animated bar card |
 | `lovelace.bubble-card` | `3.4.3` | minimalist card collection with pop-ups |
-| `lovelace.calendar-card-pro` | `7.1.0` | customizable calendar card |
+| `lovelace.calendar-card-pro` | `7.2.0` | customizable calendar card |
 | `lovelace.config-template-card` | `2.4.0` | templatable lovelace card configurations |
 | `lovelace.custom-brand-icons` | `2026.12.2` | custom brand icon pack |
 | `lovelace.custom-card-features` | `4.11.4` | custom controls and features for tile cards |
