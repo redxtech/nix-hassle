@@ -4,7 +4,7 @@
   fetchFromGitHub,
   hatch-vcs,
   hatchling,
-  tmodbus,
+  tmodbus ? null,
   pytest-asyncio,
   pytestCheckHook,
 }:
@@ -28,10 +28,12 @@ buildPythonPackage (finalAttrs: {
     hatchling
   ];
 
-  dependencies = [
-    tmodbus
-  ]
-  ++ tmodbus.optional-dependencies.async-serial;
+  dependencies =
+    assert lib.assertMsg (tmodbus != null) "huawei-solar requires nixpkgs with python3Packages.tmodbus";
+    [
+      tmodbus
+    ]
+    ++ tmodbus.optional-dependencies.async-serial;
 
   nativeCheckInputs = [
     pytest-asyncio
@@ -46,6 +48,11 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [
     "huawei_solar"
   ];
+
+  passthru = {
+    # requires tmodbus which entered nixpkgs in the 2026.7 cycle
+    minHomeAssistantVersion = "2026.7.0";
+  };
 
   meta = {
     description = "Python wrapper for the Huawei Inverter Modbus TCP and RTU API";

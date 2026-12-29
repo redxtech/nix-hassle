@@ -52,6 +52,9 @@ let
       ];
 
       extraPath = runtimePackages ++ lib.optionals anyPing [ pkgs.unixtools.ping ];
+
+      # openFirewallForComponents entered nixpkgs in the 2026.6 cycle, so fall back to openFirewall on older snapshots
+      openComponentFirewall = cfg.openFirewallForComponents or cfg.openFirewall;
     in
     {
       options.services.home-assistant.nix-hassle = {
@@ -110,8 +113,8 @@ let
           };
 
           networking.firewall = {
-            allowedTCPPorts = lib.mkIf (cfg.openFirewallForComponents && tcpPorts != [ ]) tcpPorts;
-            allowedUDPPorts = lib.mkIf (cfg.openFirewallForComponents && udpPorts != [ ]) udpPorts;
+            allowedTCPPorts = lib.mkIf (openComponentFirewall && tcpPorts != [ ]) tcpPorts;
+            allowedUDPPorts = lib.mkIf (openComponentFirewall && udpPorts != [ ]) udpPorts;
           };
 
           systemd.services.home-assistant = {

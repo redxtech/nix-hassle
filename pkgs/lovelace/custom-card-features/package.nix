@@ -6,13 +6,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "custom-card-features";
-  version = "4.11.3";
+  version = "4.11.4";
 
   src = fetchFromGitHub {
     owner = "Nerwyn";
     repo = "custom-card-features";
     tag = finalAttrs.version;
-    hash = "sha256-YFcI0rrKSsjER2iRk2vRk7M3ZTEt82XxEX/k4iFkHw4=";
+    hash = "sha256-11mW2X1Z9lP4T+sXdRWYxZRFN+ik6XpOtFEgMx739aM=";
   };
 
   dontConfigure = true;
