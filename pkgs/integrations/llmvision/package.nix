@@ -26,6 +26,8 @@ buildHomeAssistantComponent (finalAttrs: {
   ];
 
   passthru = {
+    # requires aiofile>=3.9.0 which entered nixpkgs in the 2026.8 cycle
+    minHomeAssistantVersion = "2026.8.0";
     requiredComponents = [
       "http"
     ];
