@@ -5,6 +5,11 @@ on:
     branches:
       - main
   pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
   workflow_dispatch:
 
 concurrency:
@@ -28,7 +33,7 @@ jobs:
             runner: ubuntu-24.04-arm
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@main
@@ -71,14 +76,15 @@ jobs:
             exit 1
           fi
           mapfile -t targets <<< "$formatted_targets"
-          nix build --no-link --print-build-logs "${targets[@]}"
+          nix build --keep-going --no-link --print-build-logs "${targets[@]}"
 
   check-vm:
     name: NixOS VM smoke test
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@main
@@ -98,12 +104,13 @@ jobs:
 
   prepare-matrix:
     name: Prepare HA compatibility matrix
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     outputs:
       entries: ${{ steps.read.outputs.entries }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Read matrix entries
         id: read
@@ -125,7 +132,7 @@ jobs:
         entry: ${{ fromJson(needs.prepare-matrix.outputs.entries) }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@main
@@ -159,6 +166,55 @@ jobs:
             exit 0
           fi
           mapfile -t targets <<< "$formatted_targets"
-          nix build --no-link --print-build-logs \
+          nix build --keep-going --no-link --print-build-logs \
             --override-input nixpkgs "github:NixOS/nixpkgs/${NIXPKGS_REV}" \
             "${targets[@]}"
+
+  ci-summary:
+    name: CI summary
+    needs:
+      - check-primary
+      - check-vm
+      - prepare-matrix
+      - check-ha-compat
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify job results
+        shell: bash
+        env:
+          IS_DRAFT: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft }}
+          CHECK_PRIMARY: ${{ needs.check-primary.result }}
+          CHECK_VM: ${{ needs.check-vm.result }}
+          PREPARE_MATRIX: ${{ needs.prepare-matrix.result }}
+          CHECK_HA_COMPAT: ${{ needs.check-ha-compat.result }}
+        run: |
+          set -euo pipefail
+          echo "check-primary=${CHECK_PRIMARY}"
+          echo "check-vm=${CHECK_VM}"
+          echo "prepare-matrix=${PREPARE_MATRIX}"
+          echo "check-ha-compat=${CHECK_HA_COMPAT}"
+
+          if [ "${CHECK_PRIMARY}" != "success" ]; then
+            echo "check-primary did not succeed (${CHECK_PRIMARY})"
+            exit 1
+          fi
+
+          if [ "${IS_DRAFT}" = "true" ]; then
+            exit 0
+          fi
+
+          if [ "${CHECK_VM}" != "success" ]; then
+            echo "check-vm did not succeed (${CHECK_VM})"
+            exit 1
+          fi
+
+          if [ "${PREPARE_MATRIX}" != "success" ]; then
+            echo "prepare-matrix did not succeed (${PREPARE_MATRIX})"
+            exit 1
+          fi
+
+          if [ "${CHECK_HA_COMPAT}" != "success" ] && [ "${CHECK_HA_COMPAT}" != "skipped" ]; then
+            echo "check-ha-compat did not succeed (${CHECK_HA_COMPAT})"
+            exit 1
+          fi

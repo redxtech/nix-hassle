@@ -39,7 +39,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `integrations.bermuda` | `0.8.7` | BLE triangulation and trilateration integration |
 | `integrations.browser_mod` | `3.6.0` | turns browsers into controllable entities and media players |
 | `integrations.dwains_dashboard` | `3.10.1` | auto-generating UI dashboard for desktop, tablet, and mobile (unfree: `cc-by-nc-nd-40`) |
-| `integrations.dyson_local` | `1.5.7` | local Wi-Fi integration for dyson devices |
+| `integrations.dyson_local` | `1.7.0` | local Wi-Fi integration for dyson devices |
 | `integrations.evcc_intg` | `2026.12.5` | solar and EV charging integration for evcc |
 | `integrations.extended_openai_conversation` | `2.0.3` | custom conversation agent using OpenAI function calling |
 | `integrations.ha_washdata` | `0.6.3` | smart-plug appliance cycle detection and time-remaining estimation |
@@ -85,7 +85,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `lovelace.lovelace-horizon-card` | `1.5.3` | visualizes the position of the sun over the horizon |
 | `lovelace.lovelace-layout-card` | `2.4.7` | layout and placement control for lovelace cards |
 | `lovelace.lovelace-slider-entity-row` | `17.5.0` | inline slider controls for entity rows |
-| `lovelace.lovelace-state-switch` | `8` | conditional card switcher by entity, user, or viewport |
+| `lovelace.lovelace-state-switch` | `1.9.6` | conditional card switcher by entity, user, or viewport |
 | `lovelace.lovelace-wallpanel` | `4.72.0` | wall panel mode and photo screensaver overlay |
 | `lovelace.power-flow-card-plus` | `0.6.2` | power distribution card |
 | `lovelace.rgb-light-card` | `1.14.0` | preset color buttons card for RGB lights |
@@ -166,6 +166,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | --- | --- | --- |
 | `minHomeAssistantVersion` | `str` | skips `checks` evaluation against `home-assistant` versions older than this version |
 | `nixUpdateArgs` | `list of str` | extra CLI flags passed to `nix-update` by `apps.<system>.update-packages` |
+| `useGithubReleases` | `bool` | selects whether `apps.<system>.update-packages` passes `--use-github-releases` to `nix-update` (default `true`) |
 | `skipHassfest` | `bool` | excludes an integration from `checks.<system>.hassfest` |
 | `requiredComponents` | `list of str` | core components merged into `services.home-assistant.extraComponents` by `nixosModules.default` |
 | `hassPermissions.bluetooth` | `bool` | grants `AF_BLUETOOTH`, `CAP_NET_ADMIN`, and `CAP_NET_RAW` to `home-assistant.service` |

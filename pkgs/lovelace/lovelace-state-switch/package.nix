@@ -6,13 +6,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "lovelace-state-switch";
-  version = "8";
+  version = "1.9.6";
 
   src = fetchFromGitHub {
     owner = "thomasloven";
     repo = "lovelace-state-switch";
     tag = finalAttrs.version;
-    hash = "sha256-zhGWHrYFCUkhhhh/ISb4Itn/mNQj/6wVTcxXwkxnlP8=";
+    hash = "sha256-wxroVhO8yMVFBghDt8d5fSYg1KF/Vy9vUz/YwW3eU3s=";
   };
 
   dontConfigure = true;
@@ -29,6 +29,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   passthru = {
     entrypoint = "state-switch.js";
+    # ignore legacy integer tags from 2020 (such as 8) that sort above semver 1.x releases
+    nixUpdateArgs = [
+      "--version-regex"
+      "^([0-9]+\\.[0-9]+\\.[0-9]+)$"
+    ];
   };
 
   meta = {
