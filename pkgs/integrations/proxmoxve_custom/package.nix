@@ -2,7 +2,7 @@
   lib,
   buildHomeAssistantComponent,
   fetchFromGitHub,
-  proxmoxer,
+  aioproxmox,
 }:
 
 buildHomeAssistantComponent (finalAttrs: {
@@ -18,7 +18,7 @@ buildHomeAssistantComponent (finalAttrs: {
   };
 
   dependencies = [
-    proxmoxer
+    aioproxmox
   ];
 
   passthru = {
