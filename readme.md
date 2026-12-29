@@ -59,7 +59,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `integrations.spotcast` | `4.0.1` | starts spotify playback on idle chromecast and spotify connect devices |
 | `integrations.tapo_control` | `7.4.1` | camera control integration for TP-Link tapo cameras |
 | `integrations.thermal_comfort` | `3.2.0` | dew point, heat index, absolute humidity, and thermal perception sensors |
-| `integrations.tplink_router` | `2.53.0` | router administration, sensors, switches, and device tracking for TP-Link and mercusys |
+| `integrations.tplink_router` | `2.55.0` | router administration, sensors, switches, and device tracking for TP-Link and mercusys |
 | `integrations.tuya_local` | `2026.12.0` | local LAN support for tuya devices |
 | `integrations.var` | `0.15.6` | declares and sets generic variable entities dynamically |
 | `integrations.webrtc` | `3.7.1` | low-latency camera streaming integration and card powered by go2rtc |
@@ -106,7 +106,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `pythonPackages.pyalarmdotcomajax` | `0.5.13` | python client for alarm.com |
 | `pythonPackages.pytapo` | `3.4.46` | python library for communicating with tapo cameras |
 | `pythonPackages.python-forecastio` | `1.4.0` | python client for the forecast.io weather API |
-| `pythonPackages.tplinkrouterc6u` | `5.47.0` | python API client for TP-Link and mercusys routers |
+| `pythonPackages.tplinkrouterc6u` | `5.49.0` | python API client for TP-Link and mercusys routers |
 
 ### `themes`
 
