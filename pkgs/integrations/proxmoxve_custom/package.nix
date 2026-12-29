@@ -2,7 +2,7 @@
   lib,
   buildHomeAssistantComponent,
   fetchFromGitHub,
-  aioproxmox,
+  aioproxmox ? null,
 }:
 
 buildHomeAssistantComponent (finalAttrs: {
@@ -17,9 +17,13 @@ buildHomeAssistantComponent (finalAttrs: {
     hash = "sha256-lKMr79oZ9oUUB5558BK3Mvd7aZYxlJJn6vVy7xRD1vE=";
   };
 
-  dependencies = [
-    aioproxmox
-  ];
+  dependencies =
+    assert lib.assertMsg (
+      aioproxmox != null
+    ) "proxmoxve_custom requires nixpkgs with python3Packages.aioproxmox";
+    [
+      aioproxmox
+    ];
 
   passthru = {
     minHomeAssistantVersion = "2026.12.1";
