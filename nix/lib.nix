@@ -71,12 +71,46 @@ in
   mkHasslePackages =
     pkgs:
     let
-      pythonPackageOverrides =
+      customPythonOverrides =
         final: _prev:
         loadDir {
           inherit (final) callPackage;
           directory = ../pkgs/python;
         };
+
+      compatPythonOverrides =
+        _final: prev:
+        # disable two aioimaplib tests that fail on python 3.14.7+ before nixpkgs added python3.14.7-compat.patch
+        lib.optionalAttrs (prev ? aioimaplib) {
+          aioimaplib =
+            if
+              (prev.aioimaplib.version or null) == "2.0.1"
+              && !(lib.any (p: lib.hasSuffix "python3.14.7-compat.patch" (toString p)) (
+                prev.aioimaplib.patches or [ ]
+              ))
+            then
+              prev.aioimaplib.overridePythonAttrs (old: {
+                disabledTests = (old.disabledTests or [ ]) ++ [
+                  "test_store"
+                  "test_store_and_search_by_keyword"
+                ];
+              })
+            else
+              prev.aioimaplib;
+        }
+        //
+          # upstream nixpkgs sets pname = "python-reprshed" while dist-info metadata is "reprshed", failing pythonMetadataCheckPhase
+          lib.optionalAttrs (prev ? reprshed) {
+            reprshed =
+              if (prev.reprshed.pname or "") == "python-reprshed" then
+                prev.reprshed.overridePythonAttrs {
+                  pname = "reprshed";
+                }
+              else
+                prev.reprshed;
+          };
+
+      pythonPackageOverrides = lib.composeExtensions compatPythonOverrides customPythonOverrides;
 
       # disable core pytest suite because packageOverrides changes the drv hash and would otherwise run thousands of upstream core tests on every rebuild
       home-assistant =
@@ -89,11 +123,14 @@ in
             doInstallCheck = false;
           });
 
+      # older nixpkgs snapshots expose python.pkgs before python3Packages was added to home-assistant passthru
+      hassPythonPackages = home-assistant.python3Packages or home-assistant.python.pkgs;
+
       customPythonNames = builtins.attrNames (
-        pythonPackageOverrides home-assistant.python3Packages home-assistant.python3Packages
+        customPythonOverrides hassPythonPackages hassPythonPackages
       );
 
-      pythonPackages = lib.getAttrs customPythonNames home-assistant.python3Packages;
+      pythonPackages = lib.getAttrs customPythonNames hassPythonPackages;
 
       buildLovelaceAsset = pkgs.callPackage ./builders/lovelace-asset.nix { };
       buildLovelaceNpmPackage = pkgs.callPackage ./builders/lovelace-npm.nix { };
@@ -101,12 +138,18 @@ in
       rawBuildHomeAssistantComponent = pkgs.buildHomeAssistantComponent.override {
         inherit home-assistant;
       };
+      # nixpkgs 2026.4 buildHomeAssistantComponent predates finalAttrs function support
+      buildComponentSupportsFinalAttrs = !(lib.functionArgs rawBuildHomeAssistantComponent ? domain);
 
       # preserve caller version position because nixpkgs re-inherits version inside its store path, breaking nix-update --flake
       buildHomeAssistantComponent =
         argsOrFn:
         let
-          drv = rawBuildHomeAssistantComponent argsOrFn;
+          drv =
+            if buildComponentSupportsFinalAttrs || !lib.isFunction argsOrFn then
+              rawBuildHomeAssistantComponent argsOrFn
+            else
+              rawBuildHomeAssistantComponent (lib.fix argsOrFn);
           callerAttrs = if lib.isFunction argsOrFn then argsOrFn drv else argsOrFn;
           callerVersion = builtins.removeAttrs callerAttrs (
             builtins.filter (k: k != "version") (builtins.attrNames callerAttrs)
@@ -148,7 +191,7 @@ in
 
       integrationBaseNewScope =
         extra:
-        home-assistant.python3Packages.newScope (
+        hassPythonPackages.newScope (
           {
             inherit
               home-assistant
