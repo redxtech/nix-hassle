@@ -37,7 +37,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | attribute | version | description |
 | --- | --- | --- |
 | `integrations.bermuda` | `0.8.7` | BLE triangulation and trilateration integration |
-| `integrations.browser_mod` | `3.5.0` | turns browsers into controllable entities and media players |
+| `integrations.browser_mod` | `3.6.0` | turns browsers into controllable entities and media players |
 | `integrations.dwains_dashboard` | `3.10.1` | auto-generating UI dashboard for desktop, tablet, and mobile (unfree: `cc-by-nc-nd-40`) |
 | `integrations.dyson_local` | `1.5.7` | local Wi-Fi integration for dyson devices |
 | `integrations.evcc_intg` | `2026.12.5` | solar and EV charging integration for evcc |
@@ -71,10 +71,10 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | --- | --- | --- |
 | `lovelace.bar-card` | `3.2.0` | customizable animated bar card |
 | `lovelace.bubble-card` | `3.4.3` | minimalist card collection with pop-ups |
-| `lovelace.calendar-card-pro` | `7.1.0` | customizable calendar card |
+| `lovelace.calendar-card-pro` | `7.2.0` | customizable calendar card |
 | `lovelace.config-template-card` | `2.4.0` | templatable lovelace card configurations |
 | `lovelace.custom-brand-icons` | `2026.12.2` | custom brand icon pack |
-| `lovelace.custom-card-features` | `4.11.3` | custom controls and features for tile cards |
+| `lovelace.custom-card-features` | `4.11.4` | custom controls and features for tile cards |
 | `lovelace.energy-flow-card-plus` | `0.5.2` | energy distribution card with individual device flows |
 | `lovelace.grid-remote-card` | `1.8.0` | media remote control card |
 | `lovelace.ha-firemote` | `4.1.9` | remote control card for streaming devices |
@@ -86,7 +86,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `lovelace.lovelace-layout-card` | `2.4.7` | layout and placement control for lovelace cards |
 | `lovelace.lovelace-slider-entity-row` | `17.5.0` | inline slider controls for entity rows |
 | `lovelace.lovelace-state-switch` | `8` | conditional card switcher by entity, user, or viewport |
-| `lovelace.lovelace-wallpanel` | `4.70.1` | wall panel mode and photo screensaver overlay |
+| `lovelace.lovelace-wallpanel` | `4.72.0` | wall panel mode and photo screensaver overlay |
 | `lovelace.power-flow-card-plus` | `0.6.2` | power distribution card |
 | `lovelace.rgb-light-card` | `1.14.0` | preset color buttons card for RGB lights |
 | `lovelace.simple-thermostat` | `2.5.0` | compact thermostat control card |
@@ -132,10 +132,10 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `blueprints.automation.motion-light` | `2026.12.3` | turns on a light when motion is detected |
 | `blueprints.automation.notify-leaving-zone` | `2026.12.3` | sends a notification when a person leaves a zone |
 | `blueprints.automation.persistent-notification-to-mobile` | `0-unstable-2025-11-05` | forwards persistent notifications to mobile devices |
-| `blueprints.automation.voice-weather-forecast-local` | `20261116` | requests local weather forecasts via assist |
+| `blueprints.automation.voice-weather-forecast-local` | `20261224` | requests local weather forecasts via assist |
 | `blueprints.script.camera-snapshot-llm` | `20261017` | captures camera snapshots or clips for scripts and assist |
 | `blueprints.script.confirmable-notification` | `2026.12.3` | sends an actionable confirmation notification |
-| `blueprints.template.alert-data-sensor` | `20261116` | creates a template sensor storing active alert data |
+| `blueprints.template.alert-data-sensor` | `20261224` | creates a template sensor storing active alert data |
 | `blueprints.template.inverted-binary-sensor` | `2026.12.3` | creates an inverted binary sensor |
 
 ## nixos module options
