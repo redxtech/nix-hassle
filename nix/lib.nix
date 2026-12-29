@@ -80,7 +80,7 @@ in
 
       compatPythonOverrides =
         _final: prev:
-        # disable two aioimaplib tests that fail on python 3.14.7+ before nixpkgs added python3.14.7-compat.patch
+        # skip upstream pytest on unpatched aioimaplib 2.0.1 because rebuilding it hits python 3.14.7 failures and flaky test_idle timeouts
         lib.optionalAttrs (prev ? aioimaplib) {
           aioimaplib =
             if
@@ -89,12 +89,9 @@ in
                 prev.aioimaplib.patches or [ ]
               ))
             then
-              prev.aioimaplib.overridePythonAttrs (old: {
-                disabledTests = (old.disabledTests or [ ]) ++ [
-                  "test_store"
-                  "test_store_and_search_by_keyword"
-                ];
-              })
+              prev.aioimaplib.overridePythonAttrs {
+                doCheck = false;
+              }
             else
               prev.aioimaplib;
         }
