@@ -30,7 +30,8 @@
       );
 
       # hassfest was packaged as a standalone module starting in late 2026
-      hassfestPython = hassle.home-assistant.python3Packages.python.withPackages (
+      hassPythonPackages = hassle.home-assistant.python3Packages or hassle.home-assistant.python.pkgs;
+      hassfestPython = hassPythonPackages.python.withPackages (
         ps: [ ps.pyyaml ] ++ lib.optionals (ps ? hassfest) [ ps.hassfest ]
       );
 
@@ -263,27 +264,37 @@
                 };
               }
               self.nixosModules.default
-              {
-                services.home-assistant = {
-                  enable = true;
-                  openFirewallForComponents = true;
-                  # exclude default_config so bluetooth and packet capture permissions come only from mockComponent
-                  extraComponents = [ "met" ];
-                  config = {
-                    homeassistant.name = "Eval Test";
-                    http = { };
-                  };
-                  customComponents = [ mockComponent ];
-                  customLovelaceModules = [ mockLovelace ];
-                  themes = [ mockTheme ];
-                  blueprints.automation = [ mockBlueprint ];
-                  nix-hassle = {
+              (
+                { options, ... }:
+                {
+                  services.home-assistant = {
                     enable = true;
-                    usePackage = true;
-                    binaryCache.enable = true;
-                  };
-                };
-              }
+                    # exclude default_config so bluetooth and packet capture permissions come only from mockComponent
+                    extraComponents = [ "met" ];
+                    config = {
+                      homeassistant.name = "Eval Test";
+                      http = { };
+                    };
+                    customComponents = [ mockComponent ];
+                    customLovelaceModules = [ mockLovelace ];
+                    blueprints.automation = [ mockBlueprint ];
+                    nix-hassle = {
+                      enable = true;
+                      usePackage = true;
+                      binaryCache.enable = true;
+                    };
+                  }
+                  // lib.optionalAttrs (options.services.home-assistant ? themes) {
+                    themes = [ mockTheme ];
+                  }
+                  // (
+                    if options.services.home-assistant ? openFirewallForComponents then
+                      { openFirewallForComponents = true; }
+                    else
+                      { openFirewall = true; }
+                  );
+                }
+              )
             ];
           };
 

@@ -60,14 +60,17 @@ jobs:
           MATRIX_SYSTEM: ${{ matrix.system }}
         run: |
           set -euo pipefail
-          mapfile -t targets < <(
-            nix eval --json ".#checks.${MATRIX_SYSTEM}" --apply builtins.attrNames \
-              | jq -r --arg sys "$MATRIX_SYSTEM" '.[] | ".#checks.\($sys).\"\(.)\""'
+          raw_targets=$(
+            nix eval --json ".#checks.${MATRIX_SYSTEM}" --apply builtins.attrNames
           )
-          if [ "${#targets[@]}" -eq 0 ]; then
+          formatted_targets=$(
+            jq -r --arg sys "$MATRIX_SYSTEM" '.[] | ".#checks.\($sys).\"\(.)\""' <<< "$raw_targets"
+          )
+          if [ -z "$formatted_targets" ]; then
             echo "No checks defined for ${MATRIX_SYSTEM}"
             exit 1
           fi
+          mapfile -t targets <<< "$formatted_targets"
           nix build --no-link --print-build-logs "${targets[@]}"
 
   check-vm:
@@ -143,16 +146,19 @@ jobs:
           NIXPKGS_REV: ${{ matrix.entry.nixpkgsRev }}
         run: |
           set -euo pipefail
-          mapfile -t targets < <(
+          raw_targets=$(
             nix eval --json .#checks.x86_64-linux \
               --override-input nixpkgs "github:NixOS/nixpkgs/${NIXPKGS_REV}" \
-              --apply builtins.attrNames \
-              | jq -r '.[] | select(startswith("python-") or startswith("integrations-") or . == "hassfest" or . == "nixos-module-eval") | ".#checks.x86_64-linux.\"\(.)\""'
+              --apply builtins.attrNames
           )
-          if [ "${#targets[@]}" -eq 0 ]; then
+          formatted_targets=$(
+            jq -r '.[] | select(startswith("python-") or startswith("integrations-") or . == "hassfest" or . == "nixos-module-eval") | ".#checks.x86_64-linux.\"\(.)\""' <<< "$raw_targets"
+          )
+          if [ -z "$formatted_targets" ]; then
             echo "No Home Assistant compatibility checks matched"
             exit 0
           fi
+          mapfile -t targets <<< "$formatted_targets"
           nix build --no-link --print-build-logs \
             --override-input nixpkgs "github:NixOS/nixpkgs/${NIXPKGS_REV}" \
             "${targets[@]}"
