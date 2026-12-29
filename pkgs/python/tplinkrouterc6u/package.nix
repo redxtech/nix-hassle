@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tplinkrouterc6u";
-  version = "5.47.0";
+  version = "5.49.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "AlexandrErohin";
     repo = "TP-Link-Archer-C6U";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UA/rXqpPxtV+PsEJD9ilEWOUtcdyfl8/MynrBDz6VoI=";
+    hash = "sha256-+BgCkr+FAtVAz8rcvVE/y2c/map7wcq3Xm675QPneL4=";
   };
 
   build-system = [

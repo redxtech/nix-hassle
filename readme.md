@@ -106,7 +106,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `pythonPackages.pyalarmdotcomajax` | `0.5.13` | python client for alarm.com |
 | `pythonPackages.pytapo` | `3.4.46` | python library for communicating with tapo cameras |
 | `pythonPackages.python-forecastio` | `1.4.0` | python client for the forecast.io weather API |
-| `pythonPackages.tplinkrouterc6u` | `5.47.0` | python API client for TP-Link and mercusys routers |
+| `pythonPackages.tplinkrouterc6u` | `5.49.0` | python API client for TP-Link and mercusys routers |
 
 ### `themes`
 
