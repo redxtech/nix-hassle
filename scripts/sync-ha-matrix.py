@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from http.client import HTTPException
 import json
 import os
 from pathlib import Path
@@ -15,11 +16,16 @@ from urllib.request import Request, urlopen
 
 NIXHUB_ENDPOINT = "https://search.devbox.sh/v2/pkg?name=home-assistant"
 GITHUB_COMMIT_ENDPOINT = "https://api.github.com/repos/NixOS/nixpkgs/commits/{branch}"
+GITHUB_HA_HISTORY_ENDPOINT = (
+    "https://api.github.com/repos/NixOS/nixpkgs/commits"
+    "?sha={branch}&path=pkgs/servers/home-assistant/default.nix&per_page=100&page={page}"
+)
 NIXPKGS_HA_DEFAULT_NIX = (
     "https://raw.githubusercontent.com/NixOS/nixpkgs/{rev}/pkgs/servers/home-assistant/default.nix"
 )
 SEMVER_RE = re.compile(r"^(\d{4})\.(\d+)\.(\d+)$")
 HASS_VERSION_RE = re.compile(r'hassVersion\s*=\s*"([^"]+)"')
+HA_BUMP_COMMIT_RE = re.compile(r"^home-assistant:\s+\S+\s*->\s*(\d{4}\.\d+\.\d+)\b")
 
 
 @dataclass(frozen=True)
@@ -93,7 +99,9 @@ def select_commit_hash(release: dict[str, Any]) -> str | None:
     return fallback
 
 
-def collect_monthly_entries(payload: dict[str, Any], months: int) -> list[MatrixEntry]:
+def collect_nixhub_by_minor(
+    payload: dict[str, Any],
+) -> dict[tuple[int, int], tuple[tuple[int, int, int], str, str]]:
     releases = payload.get("releases")
     if not isinstance(releases, list):
         raise ValueError("nixhub response did not contain a releases list")
@@ -116,11 +124,63 @@ def collect_monthly_entries(payload: dict[str, Any], months: int) -> list[Matrix
         existing = latest_by_minor.get(minor_key)
         if existing is None or parsed > existing[0]:
             latest_by_minor[minor_key] = (parsed, version, commit_hash)
+    return latest_by_minor
 
-    sorted_minors = sorted(latest_by_minor.keys(), reverse=True)[:months]
+
+def collect_nixpkgs_history_by_minor(
+    branch: str,
+    months: int,
+    max_pages: int = 4,
+) -> dict[tuple[int, int], tuple[tuple[int, int, int], str, str]]:
+    latest_by_minor: dict[tuple[int, int], tuple[tuple[int, int, int], str, str]] = {}
+    for page in range(1, max_pages + 1):
+        url = GITHUB_HA_HISTORY_ENDPOINT.format(branch=branch, page=page)
+        commits = fetch_json(url, for_github=True)
+        if not isinstance(commits, list) or not commits:
+            break
+
+        for commit in commits:
+            if not isinstance(commit, dict):
+                continue
+            sha = commit.get("sha")
+            message = (commit.get("commit") or {}).get("message")
+            if not isinstance(sha, str) or not sha or not isinstance(message, str):
+                continue
+            first_line = message.partition("\n")[0].strip()
+            match = HA_BUMP_COMMIT_RE.match(first_line)
+            if not match:
+                continue
+            version = match.group(1)
+            parsed = parse_version_tuple(version)
+            if parsed is None:
+                continue
+
+            minor_key = (parsed[0], parsed[1])
+            existing = latest_by_minor.get(minor_key)
+            if existing is None or parsed > existing[0]:
+                latest_by_minor[minor_key] = (parsed, version, sha)
+
+        if len(latest_by_minor) >= months:
+            break
+    return latest_by_minor
+
+
+def merge_monthly_entries(
+    nixpkgs_by_minor: dict[tuple[int, int], tuple[tuple[int, int, int], str, str]],
+    nixhub_by_minor: dict[tuple[int, int], tuple[tuple[int, int, int], str, str]],
+    months: int,
+) -> list[MatrixEntry]:
+    merged: dict[tuple[int, int], tuple[tuple[int, int, int], str, str]] = dict(nixhub_by_minor)
+    for minor_key, candidate in nixpkgs_by_minor.items():
+        existing = merged.get(minor_key)
+        # prefer nixhub channel commits when versions tie; use nixpkgs unstable for newer releases
+        if existing is None or candidate[0] > existing[0]:
+            merged[minor_key] = candidate
+
+    sorted_minors = sorted(merged.keys(), reverse=True)[:months]
     entries: list[MatrixEntry] = []
     for minor_key in sorted_minors:
-        _, version, commit_hash = latest_by_minor[minor_key]
+        _, version, commit_hash = merged[minor_key]
         label = f"ha-{minor_key[0]}.{minor_key[1]}"
         entries.append(
             MatrixEntry(
@@ -130,6 +190,28 @@ def collect_monthly_entries(payload: dict[str, Any], months: int) -> list[Matrix
             )
         )
     return entries
+
+
+def collect_monthly_entries(payload: dict[str, Any], months: int) -> list[MatrixEntry]:
+    return merge_monthly_entries({}, collect_nixhub_by_minor(payload), months)
+
+
+def verify_entry_ha_version(entry: MatrixEntry) -> MatrixEntry:
+    try:
+        nix_text = fetch_text(NIXPKGS_HA_DEFAULT_NIX.format(rev=entry.nixpkgs_rev))
+        match = HASS_VERSION_RE.search(nix_text)
+        if match and match.group(1) != entry.ha_version:
+            return MatrixEntry(
+                label=entry.label,
+                ha_version=match.group(1),
+                nixpkgs_rev=entry.nixpkgs_rev,
+            )
+    except (OSError, HTTPException, ValueError) as exc:
+        print(
+            f"warning: could not verify home-assistant version for {entry.label} ({entry.nixpkgs_rev[:12]}): {exc}",
+            file=sys.stderr,
+        )
+    return entry
 
 
 def resolve_stable_entry(branch: str) -> MatrixEntry:
@@ -145,7 +227,7 @@ def resolve_stable_entry(branch: str) -> MatrixEntry:
         match = HASS_VERSION_RE.search(nix_text)
         if match:
             ha_version = match.group(1)
-    except (HTTPError, URLError, OSError) as exc:
+    except (OSError, HTTPException, ValueError) as exc:
         print(
             f"warning: could not read home-assistant version for {branch} ({sha[:12]}): {exc}",
             file=sys.stderr,
@@ -169,6 +251,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=Path("ci/ha-matrix.json"),
         help="Output JSON file path (default: ci/ha-matrix.json).",
+    )
+    parser.add_argument(
+        "--unstable-branch",
+        default="nixos-unstable",
+        help="Unstable nixpkgs branch to query for recent Home Assistant commits (default: nixos-unstable).",
     )
     parser.add_argument(
         "--stable-branch",
@@ -197,11 +284,53 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--months must be at least 1")
 
     try:
-        nixhub_payload = fetch_json(NIXHUB_ENDPOINT)
-        entries = collect_monthly_entries(nixhub_payload, args.months)
+        nixpkgs_by_minor: dict[tuple[int, int], tuple[tuple[int, int, int], str, str]] = {}
+        nixhub_by_minor: dict[tuple[int, int], tuple[tuple[int, int, int], str, str]] = {}
+
+        try:
+            nixpkgs_by_minor = collect_nixpkgs_history_by_minor(args.unstable_branch, args.months)
+        except (OSError, HTTPException, ValueError) as exc:
+            print(
+                f"warning: failed to query nixpkgs {args.unstable_branch} history: {exc}",
+                file=sys.stderr,
+            )
+
+        # prefer the current channel head for the newest minor so CI uses a hydra-evaluated commit
+        try:
+            unstable_head = resolve_stable_entry(args.unstable_branch)
+            if unstable_head.ha_version:
+                parsed_head = parse_version_tuple(unstable_head.ha_version)
+                if parsed_head is not None:
+                    minor_key = (parsed_head[0], parsed_head[1])
+                    existing = nixpkgs_by_minor.get(minor_key)
+                    if existing is None or parsed_head >= existing[0]:
+                        nixpkgs_by_minor[minor_key] = (
+                            parsed_head,
+                            unstable_head.ha_version,
+                            unstable_head.nixpkgs_rev,
+                        )
+        except (OSError, HTTPException, ValueError) as exc:
+            print(
+                f"warning: failed to resolve {args.unstable_branch} head: {exc}",
+                file=sys.stderr,
+            )
+
+        try:
+            nixhub_payload = fetch_json(NIXHUB_ENDPOINT)
+            nixhub_by_minor = collect_nixhub_by_minor(nixhub_payload)
+        except (OSError, HTTPException, ValueError) as exc:
+            print(f"warning: failed to query nixhub: {exc}", file=sys.stderr)
+
+        if not nixpkgs_by_minor and not nixhub_by_minor:
+            raise ValueError("both nixpkgs commit history and nixhub queries failed")
+
+        entries = [
+            verify_entry_ha_version(entry)
+            for entry in merge_monthly_entries(nixpkgs_by_minor, nixhub_by_minor, args.months)
+        ]
         if args.include_stable:
             entries.append(resolve_stable_entry(args.stable_branch))
-    except (HTTPError, URLError, ValueError, json.JSONDecodeError) as exc:
+    except (OSError, HTTPException, ValueError) as exc:
         print(f"error: failed to sync Home Assistant matrix: {exc}", file=sys.stderr)
         return 1
 

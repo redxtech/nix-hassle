@@ -22,7 +22,8 @@ buildHomeAssistantComponent (finalAttrs: {
   ];
 
   passthru = {
-    minHomeAssistantVersion = "2026.10.0b0";
+    # requires openai>=3.10.0 which entered nixpkgs in the 2026.11 cycle
+    minHomeAssistantVersion = "2026.11.0";
     requiredComponents = [
       "conversation"
       "energy"

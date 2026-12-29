@@ -65,6 +65,7 @@ let
       version = drv.version or null;
       minHomeAssistantVersion = drv.minHomeAssistantVersion or null;
       nixUpdateArgs = drv.nixUpdateArgs or [ ];
+      useGithubReleases = drv.useGithubReleases or true;
     };
 in
 {

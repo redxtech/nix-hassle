@@ -1,6 +1,21 @@
 {
-  "generatedAt": "2026-12-27",
+  "generatedAt": "2026-12-29",
   "entries": [
+    {
+      "label": "ha-2026.12",
+      "haVersion": "2026.12.3",
+      "nixpkgsRev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40"
+    },
+    {
+      "label": "ha-2026.11",
+      "haVersion": "2026.11.3",
+      "nixpkgsRev": "850558c732cabc8b5bf3cc6db65e491da06e181f"
+    },
+    {
+      "label": "ha-2026.10",
+      "haVersion": "2026.10.4",
+      "nixpkgsRev": "2071aa6c68fb515a726eaded0da700f244e5f8f7"
+    },
     {
       "label": "ha-2026.9",
       "haVersion": "2026.9.4",
@@ -17,24 +32,9 @@
       "nixpkgsRev": "a5cbcfe954791221bfffe2307f7d1a1bf61a871e"
     },
     {
-      "label": "ha-2026.6",
-      "haVersion": "2026.6.4",
-      "nixpkgsRev": "3d46470bb3030020f7e1361f33514854f5bfa86d"
-    },
-    {
-      "label": "ha-2026.5",
-      "haVersion": "2026.5.4",
-      "nixpkgsRev": "d849bb215dcdf71bce3e686839ccdb4219e84b2f"
-    },
-    {
-      "label": "ha-2026.4",
-      "haVersion": "2026.4.4",
-      "nixpkgsRev": "6368eda62c9775c38ef7f714b2555a741c20c72d"
-    },
-    {
       "label": "nixos-26.11",
       "haVersion": "2026.11.3",
-      "nixpkgsRev": "a70507a5bf7d2cf17e49402ec3da4471a4d2867d"
+      "nixpkgsRev": "c0e0185d28c3e3e945c9a937dc59cc1f7ea5c684"
     }
   ]
 }
