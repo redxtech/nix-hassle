@@ -7,13 +7,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "marq24";
   domain = "evcc_intg";
-  version = "2026.12.5";
+  version = "2027.1.0";
 
   src = fetchFromGitHub {
     owner = "marq24";
     repo = "ha-evcc";
     tag = finalAttrs.version;
-    hash = "sha256-ecIZZkIY9geqMfOMgFV+8E3u82E7u2oqTiuQJG1BfR0=";
+    hash = "sha256-jed+rvLctTcb1PHM9/ywOz4ycyx0MHRKIyoSHn/5kkg=";
   };
 
   passthru = {
