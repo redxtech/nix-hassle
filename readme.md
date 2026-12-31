@@ -134,7 +134,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `blueprints.automation.persistent-notification-to-mobile` | `0-unstable-2025-11-05` | forwards persistent notifications to mobile devices |
 | `blueprints.automation.voice-weather-forecast-local` | `20261224` | requests local weather forecasts via assist |
 | `blueprints.script.camera-snapshot-llm` | `20261017` | captures camera snapshots or clips for scripts and assist |
-| `blueprints.script.confirmable-notification` | `2026.12.3` | sends an actionable confirmation notification |
+| `blueprints.script.confirmable-notification` | `2026.12.4` | sends an actionable confirmation notification |
 | `blueprints.template.alert-data-sensor` | `20261224` | creates a template sensor storing active alert data |
 | `blueprints.template.inverted-binary-sensor` | `2026.12.3` | creates an inverted binary sensor |
 
