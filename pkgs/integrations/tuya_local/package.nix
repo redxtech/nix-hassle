@@ -9,13 +9,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "make-all";
   domain = "tuya_local";
-  version = "2026.12.0";
+  version = "2026.12.2";
 
   src = fetchFromGitHub {
     owner = "make-all";
     repo = "tuya-local";
     tag = finalAttrs.version;
-    hash = "sha256-wvZFAoZtCWfIHI9uMy+pj44j9ZVbWtynAOMCFQEWSq0=";
+    hash = "sha256-9smhP0n+nT/UKCHat7sSTj0Jhcs4vCTH8mPWL/B01OA=";
   };
 
   dependencies = [

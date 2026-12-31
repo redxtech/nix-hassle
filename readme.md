@@ -60,7 +60,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `integrations.tapo_control` | `7.4.1` | camera control integration for TP-Link tapo cameras |
 | `integrations.thermal_comfort` | `3.2.0` | dew point, heat index, absolute humidity, and thermal perception sensors |
 | `integrations.tplink_router` | `2.55.0` | router administration, sensors, switches, and device tracking for TP-Link and mercusys |
-| `integrations.tuya_local` | `2026.12.0` | local LAN support for tuya devices |
+| `integrations.tuya_local` | `2026.12.2` | local LAN support for tuya devices |
 | `integrations.var` | `0.15.6` | declares and sets generic variable entities dynamically |
 | `integrations.webrtc` | `3.7.1` | low-latency camera streaming integration and card powered by go2rtc |
 | `integrations.xiaomi_cloud_map_extractor` | `2.2.5` | live vacuum map camera extractor for xiaomi cloud |
