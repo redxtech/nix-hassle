@@ -6,7 +6,7 @@
 
 buildBlueprint (finalAttrs: {
   pname = "motion-light";
-  version = "2026.12.3";
+  version = "2026.12.4";
 
   src = fetchurl {
     url = "https://raw.githubusercontent.com/home-assistant/core/${finalAttrs.version}/homeassistant/components/automation/blueprints/motion_light.yaml";
