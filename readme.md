@@ -53,7 +53,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `integrations.pirateweather` | `1.12.0` | weather forecast integration for the pirate weather API |
 | `integrations.proxmoxve_custom` | `7.0.1` | custom integration for monitoring and controlling proxmox VE |
 | `integrations.pyscript` | `3.0.1` | python scripting engine for automations and services |
-| `integrations.remote_homeassistant` | `4.7.1` | links multiple home assistant instances together |
+| `integrations.remote_homeassistant` | `4.8.1` | links multiple home assistant instances together |
 | `integrations.solcast_solar` | `4.7.0` | rooftop PV solar forecasting integration for solcast |
 | `integrations.sonoff` | `3.13.3` | LAN and cloud control for sonoff devices running ewelink firmware |
 | `integrations.spotcast` | `4.0.1` | starts spotify playback on idle chromecast and spotify connect devices |

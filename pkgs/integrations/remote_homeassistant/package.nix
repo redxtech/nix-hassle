@@ -7,13 +7,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "custom-components";
   domain = "remote_homeassistant";
-  version = "4.7.1";
+  version = "4.8.1";
 
   src = fetchFromGitHub {
     owner = "custom-components";
     repo = "remote_homeassistant";
     tag = finalAttrs.version;
-    hash = "sha256-slpD/YKsVi1joGzYRXdSfRj9HSJEo2sRRB49KN2Hdnk=";
+    hash = "sha256-KLuQrHYi4JITlzOTc5DKMmavFUwY721rXtvEH7GBqF4=";
   };
 
   passthru = {
