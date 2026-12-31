@@ -129,7 +129,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | --- | --- | --- |
 | `blueprints.automation.bosch-thermostat-sync` | `1.1.0` | syncs external temperature sensors with bosch thermostats |
 | `blueprints.automation.link-multiple-devices` | `20261017` | synchronizes on/off states across multiple devices |
-| `blueprints.automation.motion-light` | `2026.12.3` | turns on a light when motion is detected |
+| `blueprints.automation.motion-light` | `2026.12.4` | turns on a light when motion is detected |
 | `blueprints.automation.notify-leaving-zone` | `2026.12.3` | sends a notification when a person leaves a zone |
 | `blueprints.automation.persistent-notification-to-mobile` | `0-unstable-2025-11-05` | forwards persistent notifications to mobile devices |
 | `blueprints.automation.voice-weather-forecast-local` | `20261224` | requests local weather forecasts via assist |
