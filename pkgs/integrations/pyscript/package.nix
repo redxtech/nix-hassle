@@ -9,13 +9,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "custom-components";
   domain = "pyscript";
-  version = "3.0.1";
+  version = "3.1.0";
 
   src = fetchFromGitHub {
     owner = "custom-components";
     repo = "pyscript";
     tag = finalAttrs.version;
-    hash = "sha256-wnBgA18H+F0i0wy0KQm1Zhk/KHeu9lJZKs5iXj8Ey/Y=";
+    hash = "sha256-1UKGH4+GvfW38M45jthTrF6pHgxIgirs+cGRI3kOi9c=";
   };
 
   dependencies = [
