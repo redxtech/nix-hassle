@@ -40,7 +40,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | `integrations.browser_mod` | `3.6.0` | turns browsers into controllable entities and media players |
 | `integrations.dwains_dashboard` | `3.10.1` | auto-generating UI dashboard for desktop, tablet, and mobile (unfree: `cc-by-nc-nd-40`) |
 | `integrations.dyson_local` | `1.7.0` | local Wi-Fi integration for dyson devices |
-| `integrations.evcc_intg` | `2026.12.5` | solar and EV charging integration for evcc |
+| `integrations.evcc_intg` | `2027.1.0` | solar and EV charging integration for evcc |
 | `integrations.extended_openai_conversation` | `2.0.3` | custom conversation agent using OpenAI function calling |
 | `integrations.ha_washdata` | `0.6.3` | smart-plug appliance cycle detection and time-remaining estimation |
 | `integrations.homeconnect_ws` | `1.0.7` | local network integration for home connect appliances (unfree: `unfree`) |
