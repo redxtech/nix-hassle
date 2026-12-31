@@ -8,13 +8,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "AlexandrErohin";
   domain = "tplink_router";
-  version = "2.55.0";
+  version = "2.56.0";
 
   src = fetchFromGitHub {
     owner = "AlexandrErohin";
     repo = "home-assistant-tplink-router";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aR0WK27591iUa7YBZxJnQlF9vECtvUt2UWbgMtymaTg=";
+    hash = "sha256-6XFE6fzVOUi1shd3aisjwlEmvfxg2cC8xYv3GtHdjDk=";
   };
 
   dependencies = [
