@@ -37,7 +37,7 @@ supported systems: `x86_64-linux` and `aarch64-linux`.
 | attribute | version | description |
 | --- | --- | --- |
 | `integrations.bermuda` | `0.8.7` | BLE triangulation and trilateration integration |
-| `integrations.browser_mod` | `3.6.0` | turns browsers into controllable entities and media players |
+| `integrations.browser_mod` | `3.6.1` | turns browsers into controllable entities and media players |
 | `integrations.dwains_dashboard` | `3.10.1` | auto-generating UI dashboard for desktop, tablet, and mobile (unfree: `cc-by-nc-nd-40`) |
 | `integrations.dyson_local` | `1.7.0` | local Wi-Fi integration for dyson devices |
 | `integrations.evcc_intg` | `2026.12.5` | solar and EV charging integration for evcc |
