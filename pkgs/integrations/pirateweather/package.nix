@@ -7,13 +7,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "Pirate-Weather";
   domain = "pirateweather";
-  version = "1.12.0";
+  version = "1.14.0";
 
   src = fetchFromGitHub {
     owner = "Pirate-Weather";
     repo = "pirate-weather-ha";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JW8W9bv3Thnfb7/25t2dxciJWxXn1GKMi6Ki14nERQ4=";
+    hash = "sha256-/zfq4MxclFgs5pLEu9FVUl7gD3xeI4l5ZQgEOEQL6QM=";
   };
 
   passthru = {
